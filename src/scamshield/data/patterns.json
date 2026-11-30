@@ -1,0 +1,79 @@
+[
+  {
+    "id": "digital_arrest",
+    "name": "Digital arrest",
+    "description": "Caller or message claims to be police, CBI, customs, TRAI or a court. Says your Aadhaar, SIM or a parcel is linked to a crime, keeps you on a video call, and demands money to 'clear your name'.",
+    "keywords": "police cbi customs narcotics trai court arrest warrant aadhaar parcel drugs money laundering video call case fir fedex courier crime branch",
+    "advice": "Police and courts never arrest anyone over a video call or ask for money to settle a case. Hang up and report it."
+  },
+  {
+    "id": "fake_kyc",
+    "name": "Fake KYC / account block",
+    "description": "Says your bank account, SIM or wallet will be blocked unless you update KYC or PAN through a link or by sharing an OTP.",
+    "keywords": "kyc update pan blocked suspended account deactivated verify link today sim wallet expire last date",
+    "advice": "Banks do not ask for KYC updates through SMS links. Use your bank's official app or branch."
+  },
+  {
+    "id": "upi_refund",
+    "name": "UPI refund / 'money sent by mistake'",
+    "description": "Someone says they sent money by mistake or that you have a refund, then sends a collect request or asks you to scan a QR code or enter your UPI PIN.",
+    "keywords": "upi refund mistake wrongly sent return collect request qr scan pin receive cashback reversal",
+    "advice": "You never need to enter your UPI PIN or scan a QR code to receive money."
+  },
+  {
+    "id": "electricity_cut",
+    "name": "Electricity disconnection",
+    "description": "Threatens that power will be cut tonight because the last bill was not updated, and gives a personal number to call.",
+    "keywords": "electricity power disconnect tonight bill not updated officer call immediately connection cut 9:30",
+    "advice": "Electricity boards do not message from personal numbers. Check your bill in the official app."
+  },
+  {
+    "id": "task_job",
+    "name": "Part-time task / job scam",
+    "description": "Offers easy money for liking videos, rating hotels or simple tasks, pays small amounts first, then asks for a 'deposit' to unlock bigger earnings.",
+    "keywords": "part time job work from home earn daily like youtube videos rate hotels telegram task commission deposit prepaid 5000 per day",
+    "advice": "Real jobs never ask you to pay to earn. Stop replying and do not deposit money."
+  },
+  {
+    "id": "lottery_prize",
+    "name": "Lottery / prize / KBC",
+    "description": "Says you won a lottery, KBC prize, car or lucky draw and must pay tax or a processing fee to claim it.",
+    "keywords": "congratulations won lottery prize lucky draw kbc winner claim processing fee tax car gift",
+    "advice": "You cannot win a lottery you did not enter. Never pay a fee to receive a prize."
+  },
+  {
+    "id": "investment",
+    "name": "Fake investment / trading tips",
+    "description": "Invites you to a WhatsApp or Telegram group with guaranteed returns, IPO allotments or crypto tips, through an unofficial trading app.",
+    "keywords": "guaranteed returns double money trading group stock tips ipo crypto investment profit vip app sebi 300%",
+    "advice": "Guaranteed high returns do not exist. Only use SEBI-registered brokers and official apps."
+  },
+  {
+    "id": "family_emergency",
+    "name": "Family member in trouble",
+    "description": "Claims a relative is in an accident or hospital, or that 'this is your son from a new number', and urgently needs money.",
+    "keywords": "accident hospital urgent new number son daughter beta papa mummy emergency send money immediately phone lost",
+    "advice": "Call the family member on their known number before sending anything."
+  },
+  {
+    "id": "courier_customs",
+    "name": "Courier / customs fee",
+    "description": "Says a parcel is held at customs or the delivery failed, and asks for a small re-delivery or customs fee through a link.",
+    "keywords": "parcel package delivery failed address incomplete customs fee redelivery india post courier held",
+    "advice": "Check the tracking number on the courier's official website, not a link in the message."
+  },
+  {
+    "id": "credit_card_reward",
+    "name": "Credit card reward points",
+    "description": "Says your reward points are expiring today and must be redeemed through a link that asks for card details.",
+    "keywords": "reward points expire today redeem credit card cashback claim link",
+    "advice": "Redeem points only inside your bank's official app."
+  },
+  {
+    "id": "sextortion",
+    "name": "Sextortion / video call blackmail",
+    "description": "A stranger video calls, records you, then threatens to share the video unless you pay.",
+    "keywords": "video call recorded viral share family pay delete video blackmail",
+    "advice": "Do not pay. Stop responding, keep the evidence and report it. Paying usually leads to more demands."
+  }
+]

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests evals && ruff format --check src tests evals
+      - name: Unit tests (offline, scripted model)
+        run: pytest -q
+        env:
+          PYDANTIC_AI_NO_BANNER: "1"
+      - name: Rules baseline eval (offline)
+        run: python evals/run_evals.py --engine rules --min-f1 0.80
+
+  # Runs the real LLM eval only when an API key secret exists, so forks and PRs without secrets still pass.
+  agent-eval:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      SCAMSHIELD_MODEL: ${{ vars.SCAMSHIELD_MODEL || 'google:gemini-3.5-flash-lite' }}
+      PYDANTIC_AI_NO_BANNER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Agent eval (quality gate)
+        if: env.GOOGLE_API_KEY != ''
+        run: python evals/run_evals.py --engine agent --min-f1 0.90
+      - name: Publish eval report
+        if: env.GOOGLE_API_KEY != ''
+        run: cat evals/results/agent.md >> "$GITHUB_STEP_SUMMARY"
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t scam-shield .
