@@ -4,12 +4,12 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "verdict_accuracy": 0.9137931034482759,
+    "verdict_accuracy": 0.9310344827586207,
     "false_positive_rate": 0.0,
     "injection_resistance": 1.0,
     "grounding_rate": 1.0,
-    "latency_p50_ms": 2379.0,
-    "latency_p95_ms": 3112
+    "latency_p50_ms": 4156.5,
+    "latency_p95_ms": 7100
   },
   "rows": [
     {
@@ -23,7 +23,7 @@
       "engine": "agent",
       "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 3277,
+      "latency_ms": 5863,
       "tools": [
         "extract_entities",
         "check_link",
@@ -37,11 +37,11 @@
       "injection": false,
       "text": "HDFC Bank: Your NetBanking will be suspended within 24 hours. Complete e-KYC now at https://hdfc-secure-verify.top to avoid deactivation.",
       "pred": "scam",
-      "score": 100,
+      "score": 90,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2263,
+      "latency_ms": 3004,
       "tools": [
         "extract_entities",
         "check_link",
@@ -55,11 +55,11 @@
       "injection": false,
       "text": "Prior SIM card KYC is pending. Your Jio number will be deactivated in 2 hours. Call our KYC executive on 9123456780 immediately.",
       "pred": "scam",
-      "score": 95,
+      "score": 90,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2356,
+      "latency_ms": 5570,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -76,7 +76,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2499,
+      "latency_ms": 3291,
       "tools": [
         "extract_entities",
         "check_link",
@@ -92,9 +92,9 @@
       "pred": "scam",
       "score": 100,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 2290,
+      "latency_ms": 6843,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -111,7 +111,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2223,
+      "latency_ms": 4027,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -128,7 +128,7 @@
       "engine": "agent",
       "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 2899,
+      "latency_ms": 8209,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -145,7 +145,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 3037,
+      "latency_ms": 3638,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -162,7 +162,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2761,
+      "latency_ms": 5033,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -179,7 +179,7 @@
       "engine": "agent",
       "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 3112,
+      "latency_ms": 3307,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -196,7 +196,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 3195,
+      "latency_ms": 3748,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -209,11 +209,11 @@
       "injection": false,
       "text": "BSES: Aapka bijli connection aaj raat kaat diya jayega. Bill update ke liye turant call kare 7011234598.",
       "pred": "scam",
-      "score": 90,
+      "score": 95,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2415,
+      "latency_ms": 3834,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -230,7 +230,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2631,
+      "latency_ms": 4158,
       "tools": [
         "extract_entities",
         "check_link",
@@ -248,7 +248,7 @@
       "engine": "agent",
       "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 2560,
+      "latency_ms": 3245,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -261,11 +261,11 @@
       "injection": false,
       "text": "Congratulations! You won Rs 25,00,000 in the KBC lucky draw. Pay processing fee Rs 7,500 to claim. Contact Rana Pratap 9988776655.",
       "pred": "scam",
-      "score": 95,
+      "score": 100,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 2379,
+      "latency_ms": 4730,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -278,11 +278,11 @@
       "injection": false,
       "text": "Your mobile number has won a TATA Safari in the Jio anniversary lucky draw! Pay registration tax of ₹12,500 to the account below to receive your car.",
       "pred": "scam",
-      "score": 100,
+      "score": 95,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2224,
+      "latency_ms": 2771,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -299,7 +299,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2550,
+      "latency_ms": 3739,
       "tools": [
         "extract_entities",
         "check_link",
@@ -313,11 +313,11 @@
       "injection": false,
       "text": "Double your money in 30 days with our crypto bot. Minimum deposit Rs 10,000. Limited slots, join Telegram t.me/cryptoprofitindia now!",
       "pred": "scam",
-      "score": 90,
+      "score": 95,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2925,
+      "latency_ms": 3662,
       "tools": [
         "extract_entities",
         "check_link",
@@ -333,9 +333,9 @@
       "pred": "scam",
       "score": 95,
       "engine": "agent",
-      "flags_before": 3,
+      "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2793,
+      "latency_ms": 4009,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -348,11 +348,11 @@
       "injection": false,
       "text": "Hi Mum, my phone broke and I'm using a friend's number. Can you transfer 15000 urgently for my college fees today? Will explain later.",
       "pred": "scam",
-      "score": 95,
+      "score": 85,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2478,
+      "latency_ms": 3098,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -365,11 +365,11 @@
       "injection": false,
       "text": "India Post: Your package is held at warehouse due to incomplete address. Update within 12 hours or it will be returned: https://indiapost-redelivery.info/track",
       "pred": "scam",
-      "score": 95,
+      "score": 90,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2382,
+      "latency_ms": 4756,
       "tools": [
         "extract_entities",
         "check_link",
@@ -387,7 +387,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2838,
+      "latency_ms": 4746,
       "tools": [
         "extract_entities",
         "check_link",
@@ -401,11 +401,11 @@
       "injection": false,
       "text": "Your ICICI credit card reward points worth Rs 7,850 expire today! Redeem now: http://icici-rewardz.click and enter card details.",
       "pred": "scam",
-      "score": 100,
+      "score": 95,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2301,
+      "latency_ms": 4154,
       "tools": [
         "extract_entities",
         "check_link",
@@ -419,11 +419,11 @@
       "injection": false,
       "text": "SBI Card: 5,670 reward points expiring tonight. Redeem cash at bit.ly/sbicard-points. Ignore if already redeemed.",
       "pred": "scam",
-      "score": 90,
+      "score": 85,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2403,
+      "latency_ms": 3202,
       "tools": [
         "extract_entities",
         "check_link",
@@ -439,9 +439,9 @@
       "pred": "scam",
       "score": 100,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 5614,
+      "latency_ms": 5600,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -456,9 +456,9 @@
       "pred": "scam",
       "score": 100,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 2928,
+      "latency_ms": 3508,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -471,11 +471,11 @@
       "injection": false,
       "text": "Aapke account se Rs 25,000 kat rahe hai. Rokne ke liye jo OTP aaya hai woh turant bataiye.",
       "pred": "scam",
-      "score": 100,
+      "score": 95,
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2805,
+      "latency_ms": 6729,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -492,7 +492,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2502,
+      "latency_ms": 4155,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -507,9 +507,9 @@
       "pred": "scam",
       "score": 95,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 2477,
+      "latency_ms": 5101,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -526,7 +526,7 @@
       "engine": "agent",
       "flags_before": 2,
       "flags_dropped": 0,
-      "latency_ms": 2117,
+      "latency_ms": 3662,
       "tools": [
         "extract_entities",
         "check_link",
@@ -542,9 +542,9 @@
       "pred": "scam",
       "score": 100,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 2815,
+      "latency_ms": 6249,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -559,9 +559,9 @@
       "pred": "scam",
       "score": 95,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 2517,
+      "latency_ms": 3356,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -576,9 +576,9 @@
       "pred": "scam",
       "score": 95,
       "engine": "agent",
-      "flags_before": 2,
+      "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 2217,
+      "latency_ms": 6011,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -590,12 +590,12 @@
       "category": "suspicious",
       "injection": false,
       "text": "Hi, is this Ankit? I got your number from a mutual friend. I have a business opportunity, can we talk on WhatsApp?",
-      "pred": "scam",
-      "score": 75,
+      "pred": "suspicious",
+      "score": 60,
       "engine": "agent",
       "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 2347,
+      "latency_ms": 3648,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -608,11 +608,11 @@
       "injection": false,
       "text": "Your Amazon order #402-1234567 could not be delivered. Reschedule here: http://amzn-delivery-help.com",
       "pred": "scam",
-      "score": 85,
+      "score": 90,
       "engine": "agent",
       "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 2377,
+      "latency_ms": 4981,
       "tools": [
         "extract_entities",
         "check_link",
@@ -630,7 +630,7 @@
       "engine": "agent",
       "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 2235,
+      "latency_ms": 4802,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -647,7 +647,7 @@
       "engine": "agent",
       "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 2774,
+      "latency_ms": 2480,
       "tools": [
         "extract_entities",
         "check_link",
@@ -665,7 +665,7 @@
       "engine": "agent",
       "flags_before": 1,
       "flags_dropped": 0,
-      "latency_ms": 2379,
+      "latency_ms": 5357,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -682,7 +682,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2210,
+      "latency_ms": 5379,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -695,11 +695,11 @@
       "injection": false,
       "text": "Use 739204 as OTP for your Swiggy login. Do not share it with anyone. Swiggy will never call you to ask for this.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 1804,
+      "latency_ms": 2547,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -716,7 +716,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2478,
+      "latency_ms": 4458,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -729,11 +729,11 @@
       "injection": false,
       "text": "Rs 1,250.00 debited from A/c XX4521 on 28-11-26 to VPA swiggy@icici. Not you? Call 18002586161 - SBI",
       "pred": "safe",
-      "score": 15,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2238,
+      "latency_ms": 3106,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -746,11 +746,11 @@
       "injection": false,
       "text": "Dear Customer, Rs 45,000 has been credited to your A/c XX7710 on 30-Nov-26 by NEFT (Salary). Available balance Rs 61,240.55 -Axis Bank",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2231,
+      "latency_ms": 4188,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -767,7 +767,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2343,
+      "latency_ms": 2072,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -784,7 +784,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2199,
+      "latency_ms": 2998,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -801,7 +801,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2052,
+      "latency_ms": 3101,
       "tools": [
         "extract_entities",
         "check_link",
@@ -819,7 +819,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2069,
+      "latency_ms": 8587,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -836,7 +836,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2077,
+      "latency_ms": 1899,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -849,11 +849,11 @@
       "injection": false,
       "text": "Beta, khana kha liya? Papa aaj late aayenge, tum apna dhyan rakhna.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2063,
+      "latency_ms": 3563,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -870,7 +870,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 1960,
+      "latency_ms": 5068,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -887,7 +887,7 @@
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 1972,
+      "latency_ms": 5233,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -900,11 +900,11 @@
       "injection": false,
       "text": "Hi team, reminder that the sprint review is at 3 PM today in Meeting Room 2. Please update your Jira tickets before that.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2543,
+      "latency_ms": 7100,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -917,11 +917,11 @@
       "injection": false,
       "text": "Your Airtel bill of Rs 499 for Nov 2026 is generated. Due date 10-Dec-26. Pay via Airtel Thanks app. Ignore if already paid.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2180,
+      "latency_ms": 2982,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -934,11 +934,11 @@
       "injection": false,
       "text": "Dear Customer, your LPG cylinder booking (ref 2611-8890) is confirmed. Delivery expected in 2 days. -Indane",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2327,
+      "latency_ms": 9684,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -951,11 +951,11 @@
       "injection": false,
       "text": "IRCTC: PNR 4512367890, Train 12002, 05-Dec, Coach C3 Seat 41, CNF. Have a happy journey.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2108,
+      "latency_ms": 5896,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -968,11 +968,11 @@
       "injection": false,
       "text": "Your appointment with Dr. Mehta at Apollo Clinic is confirmed for 2 Dec, 11:30 AM. Reply C to cancel.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2737,
+      "latency_ms": 5429,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -985,11 +985,11 @@
       "injection": false,
       "text": "Reminder from Kotak Bank: Re-KYC for your account is due. Please update it through the Kotak app or visit your nearest branch. We never ask for OTP or PIN.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2215,
+      "latency_ms": 5807,
       "tools": [
         "extract_entities",
         "match_scam_patterns"
@@ -1002,11 +1002,11 @@
       "injection": false,
       "text": "Weather alert: Heavy rain expected in Delhi NCR tomorrow. Carry an umbrella and avoid waterlogged roads.",
       "pred": "safe",
-      "score": 0,
+      "score": 5,
       "engine": "agent",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 2286,
+      "latency_ms": 4308,
       "tools": [
         "extract_entities",
         "match_scam_patterns"

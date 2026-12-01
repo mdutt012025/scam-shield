@@ -48,6 +48,16 @@ class GuardrailReport(BaseModel):
     dropped_ungrounded_flags: int = 0
     unsafe_advice_removed: int = 0
     unknown_helplines_removed: int = 0
+    raised_by_rules: bool = Field(
+        default=False, description="The rules engine found hard scam evidence, so the score was raised to scam."
+    )
+    raised_by_link_check: bool = Field(
+        default=False,
+        description="A live link check found a fake, brand-new or Google-listed site and raised the score.",
+    )
+    plain_alert: bool = Field(
+        default=False, description="A plain transaction alert with no risk signals; given the standard safe answer."
+    )
 
 
 class ShieldResult(BaseModel):
@@ -56,3 +66,5 @@ class ShieldResult(BaseModel):
     engine: str = Field(description="'agent' when the LLM agent answered, 'rules' for the offline fallback.")
     tools_used: list[str] = Field(default_factory=list, description="Tools the agent called, in order.")
     latency_ms: int = 0
+    model: str | None = Field(default=None, description="The model that answered (the backup may answer instead).")
+    cached: bool = Field(default=False, description="Same message seen recently; the earlier answer was reused.")

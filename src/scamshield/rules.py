@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .extract import extract_entities, find_secret_code_asks
+from .extract import PHONE_RE, extract_entities, find_secret_code_asks, is_toll_free, is_transaction_alert
 from .guardrails import DEFAULT_STEPS, detect_injection
 from .patterns import search_patterns
 from .schemas import Analysis, RedFlag, Verdict
@@ -19,15 +19,35 @@ PRIZE_RE = re.compile(
     r"\b(congratulations|you have won|you won|winner|lucky draw|lottery|jackpot|guaranteed returns?|double your money)\b",
     re.I,
 )
-PAY_RE = re.compile(r"\b(pay|deposit|transfer|send)\b[^.\n]{0,40}\b(fee|charges?|tax|amount|money|rs|₹|inr)\b", re.I)
+PAY_RE = re.compile(
+    r"\b(pay|deposit|transfer|send)\b[^.\n]{0,40}\b(fee|charges?|tax|amount|money|rs|₹|inr)\b"
+    # Hinglish: "GPay kar do", "paise bhejo", "10000 chahiye"
+    r"|\b(g ?pay|google pay|phone ?pe|paytm|upi)\b[^.\n]{0,25}?\b(kar ?(?:o|do|dijiye|dena)|bhej(?:o|do|iye|na))\b"
+    r"|\b(paise|paisa|rupa?ye|rs\.? ?\d[\d,]*|₹ ?\d[\d,]*|\d{3,}[\d,]*)\s+(?:\w+\s+){0,2}(chahiye|bhej(?:o|do|iye)|transfer kar)",
+    re.I,
+)
 AUTHORITY_RE = re.compile(
     r"\b(cbi|police|customs|narcotics|trai|court|income tax department|cyber cell|crime branch|ed officer)\b", re.I
 )
 # Being told to call/WhatsApp a personal Indian mobile (starts 6-9). Real companies give toll-free 1800 numbers.
 PERSONAL_NUMBER_RE = re.compile(
-    r"\b(call|contact|whatsapp|message|sms|ring|phone)\b[^.\n]{0,40}?(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)",
+    r"\b(call|contact|whatsapp|message|sms|ring|phone|number (?:pe|par|par hi)|g ?pay|phone ?pe|paytm)\b[^.\n]{0,40}?"
+    r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)",
     re.I,
 )
+# "Not you? Call <number>" in a transaction alert. Banks print toll-free 1800/1860 helplines there; any other
+# number to call back is the classic fake-debit-alert hook.
+CALL_BACK_RE = re.compile(r"\b(call|contact|ring|dial|whatsapp)\b[^.\n]{0,30}?$", re.I)
+
+
+def callback_number(text: str) -> str | None:
+    if not is_transaction_alert(text):
+        return None
+    for m in PHONE_RE.finditer(text):
+        digits = re.sub(r"\D", "", m.group())
+        if 10 <= len(digits) <= 13 and not is_toll_free(digits) and CALL_BACK_RE.search(text[: m.start()]):
+            return m.group().strip()
+    return None
 
 
 def _flag(cat: str, evidence: str, why: str) -> RedFlag:
@@ -81,6 +101,16 @@ def rules_analysis(text: str) -> Analysis:
                 "personal_number",
                 m.group(0),
                 "You are told to contact a personal mobile number; real companies use official toll-free helplines.",
+            )
+        )
+    if number := callback_number(text):
+        score += 30
+        flags.append(
+            _flag(
+                "callback_number",
+                number,
+                "A payment alert that asks you to call a number that is not a bank toll-free helpline is a common "
+                "trick to get you talking to a fraudster.",
             )
         )
     if ents.upi_ids and re.search(r"\b(collect|request|scan|qr|pin)\b", text, re.I):

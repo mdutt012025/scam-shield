@@ -3,15 +3,20 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import logging
 import os
+import re
 import time
+from collections import OrderedDict
 
 from pydantic_ai import Agent, BinaryContent
 from pydantic_ai.models.fallback import FallbackModel
 
-from .agent import TOOL_NAMES, Deps, build_agent, build_prompt, gather_evidence
+from .agent import MAX_LINKS, TOOL_NAMES, Deps, build_agent, build_prompt, gather_evidence
+from .extract import extract_entities
 from .guardrails import apply_output_guardrails, detect_injection, wrap_untrusted
+from .live_check import check_urls_live
 from .rules import rules_analysis
 from .schemas import GuardrailReport, ShieldResult
 
@@ -29,6 +34,36 @@ KEY_VARS = {
     "openai": ("OPENAI_API_KEY",),
     "anthropic": ("ANTHROPIC_API_KEY",),
 }
+
+
+# Recent answers, so the same message (forwarded copies, re-checks) always gets the same answer and costs no quota.
+CACHE_SIZE = int(os.getenv("SCAMSHIELD_CACHE_SIZE", "1000"))
+CACHE_TTL_S = 24 * 3600
+_cache: OrderedDict[str, tuple[float, ShieldResult]] = OrderedDict()
+
+
+def _cache_key(text: str) -> str:
+    return hashlib.sha256(re.sub(r"\s+", " ", text).strip().lower().encode()).hexdigest()
+
+
+def _cache_get(key: str) -> ShieldResult | None:
+    item = _cache.get(key)
+    if item is None:
+        return None
+    if time.monotonic() - item[0] > CACHE_TTL_S:
+        del _cache[key]
+        return None
+    _cache.move_to_end(key)
+    return item[1]
+
+
+def _cache_put(key: str, result: ShieldResult) -> None:
+    if CACHE_SIZE <= 0:
+        return
+    _cache[key] = (time.monotonic(), result)
+    _cache.move_to_end(key)
+    while len(_cache) > CACHE_SIZE:
+        _cache.popitem(last=False)
 
 
 class ModelUnavailable(RuntimeError):
@@ -99,17 +134,25 @@ async def analyze(
     if not text.strip():
         raise ValueError("Nothing to analyse.")
 
+    # Only the configured models are cached; a model passed in (tests, experiments) always runs.
+    key = _cache_key(text) if use_llm and model is None else None
+    if key and (hit := _cache_get(key)):
+        return hit.model_copy(update={"cached": True, "latency_ms": int((time.perf_counter() - t0) * 1000)})
+
     report = GuardrailReport()
     if snippets := detect_injection(text):
         report.injection_detected, report.injection_snippets = True, snippets
 
+    rules = rules_analysis(text)
+    # Live link checks (registry age, DNS, short-link target, Safe Browsing) run before the model, never opening links.
+    links = await check_urls_live(extract_entities(text).urls[:MAX_LINKS])
     tools_used: list[str] = []
-    engine = "rules"
+    engine, model_used = "rules", None
     analysis = None
     if use_llm:
         tag, fenced = wrap_untrusted(text)
         deps = Deps(message=text, tag=tag)
-        evidence = gather_evidence(text)  # tools run in code, so the model needs only one request
+        evidence = gather_evidence(text, rules, links)  # tools run in code, so the model needs only one request
         try:
             agent_run = build_agent(resolve_model(model)).run(
                 build_prompt(fenced, evidence),
@@ -118,18 +161,22 @@ async def analyze(
                 model_settings={"timeout": REQUEST_TIMEOUT_S, "temperature": 0},
             )
             run = await asyncio.wait_for(agent_run, LLM_TIMEOUT_S)
-            analysis, engine = run.output, "agent"
+            analysis, engine, model_used = run.output, "agent", run.response.model_name
             tools_used = [t for t in TOOL_NAMES if t != "check_link" or evidence.links]
         except Exception as exc:  # network, quota, timeout or validation failure: degrade gracefully
             log.warning("Agent failed, falling back to rules: %s", repr(exc)[:300])
     if analysis is None:
-        analysis = rules_analysis(text)
+        analysis = rules
 
-    analysis = apply_output_guardrails(analysis, text, report)
-    return ShieldResult(
+    analysis = apply_output_guardrails(analysis, text, report, rules, links)
+    result = ShieldResult(
         analysis=analysis,
         guardrails=report,
         engine=engine,
         tools_used=tools_used,
         latency_ms=int((time.perf_counter() - t0) * 1000),
+        model=model_used,
     )
+    if key and engine == "agent":  # a rules fallback is not cached, so the AI gets another try next time
+        _cache_put(key, result)
+    return result

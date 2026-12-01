@@ -43,7 +43,8 @@ def find_secret_code_asks(text: str) -> list[str]:
         if NEGATION_RE.search(before) or re.match(r"(?i)\s*(not|never)\b", text[m.end() : m.end() + 6]):
             continue
         sentence = text[m.start() : m.end() + 60].split(".")[0]
-        if re.search(r"(?i)deliver", sentence):  # "share OTP with the delivery agent" is a normal delivery check
+        # "share OTP with the delivery agent / your driver to start the trip" is a normal in-person check
+        if re.search(r"(?i)deliver|\b(driver|captain|rider|cab|ride|trip)\b", sentence):
             continue
         hits.append(m.group(0))
     return hits
@@ -51,6 +52,37 @@ def find_secret_code_asks(text: str) -> list[str]:
 
 def asks_for_secret_code(text: str) -> bool:
     return bool(find_secret_code_asks(text))
+
+
+# Bank / UPI / card transaction alerts: a money movement word plus a masked account or card number.
+TXN_RE = re.compile(r"\b(debited|credited|spent|withdrawn|deducted|transferred|txn|transaction)\b", re.I)
+MASKED_ACCOUNT_RE = re.compile(
+    r"\b(?:a/?c|acct|account|card)\b[^.\n]{0,20}?(?:[x*]+\d{3,6}|ending (?:with |in )?\d{4})|(?<!\w)[x*]{2,}\d{4}\b",
+    re.I,
+)
+TOLL_FREE_RE = re.compile(r"(?<!\d)18[06]0[\s-]?\d{2,4}(?:[\s-]?\d{2,4})?(?!\d)")
+WARNS_NOT_TO_SHARE_RE = re.compile(r"\b(never|do not|don't|dont|not to)\s+(?:\w+\s+){0,2}(share|disclose|tell)\b", re.I)
+SECRET_WORD_RE = re.compile(r"\b(otp|pin|cvv|password)\b", re.I)
+
+
+def is_transaction_alert(text: str) -> bool:
+    return bool(TXN_RE.search(text) and MASKED_ACCOUNT_RE.search(text))
+
+
+def is_toll_free(number: str) -> bool:
+    return re.sub(r"\D", "", number).startswith(("1800", "1860"))
+
+
+def genuine_signs(text: str) -> list[str]:
+    """Things genuine bank/company messages typically contain. Context for the model, never proof on their own."""
+    signs = []
+    if is_transaction_alert(text):
+        signs.append("reads like a bank/UPI transaction alert (money moved + masked account number)")
+    if m := TOLL_FREE_RE.search(text):
+        signs.append(f"gives a toll-free helpline ({m.group(0)}), not a personal mobile number")
+    if WARNS_NOT_TO_SHARE_RE.search(text) and SECRET_WORD_RE.search(text):
+        signs.append("warns you NOT to share your OTP/PIN")
+    return signs
 
 
 class Extracted(BaseModel):

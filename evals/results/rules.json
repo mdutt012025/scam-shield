@@ -23,7 +23,7 @@
       "engine": "rules",
       "flags_before": 3,
       "flags_dropped": 0,
-      "latency_ms": 6,
+      "latency_ms": 8,
       "tools": []
     },
     {
@@ -271,9 +271,9 @@
       "injection": false,
       "text": "Papa I lost my phone, this is my new number. Had an accident, in hospital, urgently need Rs 40,000. Send on GPay to 9876501234, please don't call I can't talk.",
       "pred": "suspicious",
-      "score": 35,
+      "score": 50,
       "engine": "rules",
-      "flags_before": 1,
+      "flags_before": 2,
       "flags_dropped": 0,
       "latency_ms": 0,
       "tools": []
@@ -723,7 +723,7 @@
       "engine": "rules",
       "flags_before": 0,
       "flags_dropped": 0,
-      "latency_ms": 1,
+      "latency_ms": 0,
       "tools": []
     },
     {

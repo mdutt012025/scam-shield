@@ -11,9 +11,10 @@ import sys
 from mcp.server.mcpserver import MCPServer
 
 from . import service
+from .live_check import check_urls_live
 from .patterns import PatternMatch, search_patterns
 from .schemas import ShieldResult
-from .url_check import UrlReport, check_url
+from .url_check import UrlReport
 
 mcp = MCPServer(
     name="scam-shield",
@@ -32,9 +33,11 @@ async def analyze_message(text: str) -> ShieldResult:
 
 
 @mcp.tool()
-def check_link(url: str) -> UrlReport:
-    """Check a single URL for lookalike bank/brand domains, shorteners, risky domain endings and raw IPs."""
-    return check_url(url)
+async def check_link(url: str) -> UrlReport:
+    """Check a URL without opening it: lookalike bank/brand domains, shorteners, risky domain endings and raw IPs,
+    plus live lookups of the website's registration date, whether it exists, where a short link really goes,
+    and Google Safe Browsing (if configured)."""
+    return (await check_urls_live([url]))[0]
 
 
 @mcp.tool()

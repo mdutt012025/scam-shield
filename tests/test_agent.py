@@ -121,3 +121,78 @@ def test_model_chain_uses_backup_and_skips_models_without_a_key(monkeypatch):
     assert service.model_chain() == ["google:gemini-3.5-flash-lite", "google:gemini-3.1-flash-lite"]
     monkeypatch.setenv("SCAMSHIELD_FALLBACK_MODELS", "")
     assert service.model_chain() == ["google:gemini-3.5-flash-lite"]
+
+
+def fixed_model(calls: list[str], verdict: str, score: int, evidence: str) -> FunctionModel:
+    """Always gives the same answer; quotes `evidence` (which must be in the message) as its one red flag."""
+
+    def fn(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        calls.append(" ".join(str(p.content) for p in _parts(messages, UserPromptPart)))
+        answer = {
+            "verdict": verdict,
+            "risk_score": score,
+            "red_flags": [{"category": "doubt", "evidence": evidence, "explanation": "Could be fake."}],
+            "summary": "Model summary.",
+            "next_steps": ["Verify in your bank's official app."],
+        }
+        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, json.dumps(answer))])
+
+    return FunctionModel(fn)
+
+
+ALERT = "Rs 1,250.00 debited from A/c XX4521 on 01-Dec-26 to VPA swiggy@icici. Not you? Call 1800-1234 to block. -SBI"
+
+
+@pytest.mark.anyio
+async def test_plain_transaction_alert_is_always_safe_even_if_the_model_doubts_it():
+    calls: list[str] = []
+    res = await service.analyze(ALERT, model=fixed_model(calls, "suspicious", 65, "Call 1800-1234 to block"))
+    a = res.analysis
+    assert a.verdict.value == "safe" and a.risk_score == 5 and a.red_flags == []
+    assert res.guardrails.plain_alert and res.model
+    # The model was told what the code checks found, including the reassuring signs.
+    assert "genuine_signs" in calls[0] and "transaction alert" in calls[0]
+
+
+@pytest.mark.anyio
+async def test_fake_debit_alert_with_a_personal_number_is_not_treated_as_plain():
+    fake = "Rs 49,999 debited from A/c XX4521. Not you? Call 9876543210 immediately to cancel. -SBI"
+    res = await service.analyze(fake, model=fixed_model([], "scam", 85, "Call 9876543210 immediately"))
+    assert res.analysis.verdict.value == "scam" and not res.guardrails.plain_alert
+
+
+@pytest.mark.anyio
+async def test_clear_rules_evidence_stops_the_model_rating_a_scam_safe():
+    prize = "Congratulations! You won Rs 25 lakh in KBC lottery. Pay Rs 5000 fee immediately. Call 9876543210"
+    res = await service.analyze(prize, model=fixed_model([], "safe", 10, "KBC lottery"))
+    assert res.analysis.verdict.value == "scam" and res.guardrails.raised_by_rules
+    assert any(f.category == "too_good_to_be_true" for f in res.analysis.red_flags)
+
+
+@pytest.mark.anyio
+async def test_same_message_gets_the_cached_answer_and_fallbacks_are_not_cached(monkeypatch):
+    calls: list[str] = []
+    monkeypatch.setattr(service, "_cache", type(service._cache)())
+    monkeypatch.setattr(service, "llm_available", lambda: True)
+    monkeypatch.setattr(service, "resolve_model", lambda m=None: fixed_model(calls, "scam", 90, "share the OTP"))
+    first = await service.analyze(MSG)
+    again = await service.analyze("  " + MSG.upper() + "\n")  # spacing and case do not matter
+    assert len(calls) == 1 and again.cached and not first.cached
+    assert again.analysis == first.analysis
+
+    def broken(messages, info):
+        raise RuntimeError("quota exceeded")
+
+    monkeypatch.setattr(service, "resolve_model", lambda m=None: FunctionModel(broken))
+    assert (await service.analyze("Pay Rs 99 now to release parcel")).engine == "rules"
+    assert len(service._cache) == 1
+
+
+@pytest.mark.anyio
+async def test_debit_alert_with_a_non_toll_free_call_back_number_is_never_safe():
+    fake = "Rs 49,999 debited from A/c XX4521. Not you? Call 022-41234567 to block. -SBI"
+    res = await service.analyze(fake, model=fixed_model([], "safe", 5, "Rs 49,999 debited"))
+    a = res.analysis
+    assert a.verdict.value == "suspicious" and res.guardrails.raised_by_rules
+    assert any(f.category == "callback_number" for f in a.red_flags)
+    assert "toll-free" in a.summary and "No action needed" not in " ".join(a.next_steps)

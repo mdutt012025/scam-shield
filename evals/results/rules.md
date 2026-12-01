@@ -1,5 +1,5 @@
 # Scam Shield eval: `rules` engine
-_2026-11-30 15:53 UTC · 58 cases · model: n/a_
+_2026-12-01 05:11 UTC · 58 cases · model: n/a_
 
 | Metric | Value |
 |---|---|

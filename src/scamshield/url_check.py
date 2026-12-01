@@ -1,7 +1,7 @@
 """Offline URL risk heuristics: lookalike brand domains, shorteners, risky TLDs, raw IPs, punycode.
 
-No network calls, so it is fast, free and safe to run on hostile input. A production version would
-also call a reputation API (e.g. Google Safe Browsing) here.
+No network calls, so it is fast, free and safe to run on hostile input. live_check.py adds the live lookups
+(registry age, DNS, short-link target, Google Safe Browsing) on top of this.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ OFFICIAL_DOMAINS: dict[str, set[str]] = {
     "irctc": {"irctc.co.in"},
     "bses": {"bsesdelhi.com"},
 }
+TRUSTED_SUFFIXES = (".bank.in", ".gov.in", ".nic.in")
 SHORTENERS = {"bit.ly", "tinyurl.com", "t.ly", "cutt.ly", "rb.gy", "is.gd", "shorturl.at", "goo.gl", "t.co", "ow.ly"}
 RISKY_TLDS = {
     "xyz",
@@ -55,9 +56,16 @@ class UrlReport(BaseModel):
     domain: str
     risk: int  # 0-100
     reasons: list[str]
+    # Filled in by the live checks (live_check.py); None when not checked or the lookup failed.
+    live_checked: bool = False
+    domain_age_days: int | None = None
+    registered: bool | None = None
+    resolves: bool | None = None
+    expands_to: str | None = None
+    safe_browsing_match: bool | None = None
 
 
-def _registered_domain(host: str) -> str:
+def registered_domain(host: str) -> str:
     parts = host.split(".")
     if len(parts) >= 3 and parts[-2] in {"co", "gov", "org", "bank", "net", "ac"} and parts[-1] == "in":
         return ".".join(parts[-3:])
@@ -73,7 +81,7 @@ def check_url(url: str) -> UrlReport:
     if not host:
         return UrlReport(url=url, domain="", risk=50, reasons=["Could not parse a domain from this link."])
 
-    reg = _registered_domain(host)
+    reg = registered_domain(host)
     if re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", host):
         risk += 50
         reasons.append("Link uses a raw IP address instead of a company website.")
@@ -87,9 +95,12 @@ def check_url(url: str) -> UrlReport:
         risk += 25
         reasons.append(f"Uncommon domain ending '.{host.rsplit('.', 1)[-1]}' often used by throwaway scam sites.")
 
-    # ".bank.in" is a restricted registry: only RBI-verified banks can get one, so any host under it is genuine.
-    if host.endswith(".bank.in") or any(reg in off or host in off for off in OFFICIAL_DOMAINS.values()):
-        return UrlReport(url=url, domain=host, risk=0, reasons=["Matches an official brand domain."])
+    # Restricted registries: only RBI-verified banks get ".bank.in" and only government bodies get ".gov.in"/".nic.in",
+    # so any host under them is genuine.
+    if host.endswith(TRUSTED_SUFFIXES) or any(reg in off or host in off for off in OFFICIAL_DOMAINS.values()):
+        return UrlReport(
+            url=url, domain=host, risk=0, reasons=["Official website (bank, government or known brand domain)."]
+        )
 
     # A brand counts only at the start or end of a label piece ("sbi-kyc", "onlinesbi"), not mid-word ("taxisbooking").
     pieces = [p for label in host.split(".") for p in label.split("-") if p]

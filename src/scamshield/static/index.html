@@ -102,11 +102,15 @@ function render(r){
   if (g.dropped_ungrounded_flags) notes.push(`Removed ${g.dropped_ungrounded_flags} red flag(s) not backed by the message text`);
   if (g.unsafe_advice_removed) notes.push(`Removed ${g.unsafe_advice_removed} unsafe suggestion(s)`);
   if (g.unknown_helplines_removed) notes.push(`Removed ${g.unknown_helplines_removed} unverified helpline(s)`);
+  if (g.raised_by_rules) notes.push("Raised to scam: built-in checks found clear scam signs");
+  if (g.plain_alert) notes.push("Recognised as a plain bank transaction alert");
+  if (g.raised_by_link_check) notes.push("Raised: a live check found the link's website is fake, brand new or listed as dangerous");
   $("guard").style.display = notes.length ? "" : "none";
   $("guard").innerHTML = "🧱 Guardrails: " + notes.join(" · ");
   $("meta").innerHTML = [
     a.scam_type ? `Pattern: <b>${esc(a.scam_type)}</b>` : "",
-    `Engine: ${esc(r.engine)}`,
+    `Engine: ${esc(r.engine)}` + (r.model ? ` (${esc(r.model)})` : ""),
+    r.cached ? "Same as your earlier check" : "",
     r.tools_used.length ? `Tools: ${esc(r.tools_used.join(" → "))}` : "",
     `${r.latency_ms} ms`
   ].filter(Boolean).join("<span>·</span>");
